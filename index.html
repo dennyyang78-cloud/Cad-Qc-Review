@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAD 도면 6단계 비교 검토 표준 가이드 (CAD QC Suite)</title>
+  <style>
+    :root {
+      --bg: #f5f2ed;
+      --surface: #ffffff;
+      --subtle: #f6f3ee;
+      --text: #2c2a27;
+      --muted: #68625b;
+      --caption: #827a70;
+      --border: #dfd8ce;
+      --divider: #e8e2d9;
+      --th-bg: #3a3632;
+      --th-fg: #faf8f5;
+      --blue-bg: #e3ebf0; --blue: #4d6b7e; --blue-dk: #2f4858;
+      --ochre-bg: #f4e8d6; --ochre: #a6733b; --ochre-dk: #7a4f21;
+      --terra-bg: #f4e1dc; --terra: #a85146; --terra-dk: #7c342b;
+      --sage-bg: #e1ece7; --sage: #4e7366; --sage-dk: #2f5045;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Malgun Gothic", "Pretendard", "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 30px;
+      box-shadow: 0 2px 10px rgba(44, 42, 39, 0.05);
+    }
+    .hero {
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      transition: all 0.14s ease;
+    }
+    .btn:hover {
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #faf8f5;
+      border-color: var(--text);
+    }
+    h2 {
+      font-size: 16px;
+      margin: 26px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .num {
+      background: var(--th-bg);
+      color: var(--th-fg);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 13px;
+    }
+    th {
+      background: var(--th-bg);
+      color: var(--th-fg);
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--th-bg);
+    }
+    td {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--subtle); }
+    code {
+      font-family: "Consolas", monospace;
+      font-size: 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--blue-bg); color: var(--blue-dk); border: 1px solid var(--blue); }
+    .b-ochre { background: var(--ochre-bg); color: var(--ochre-dk); border: 1px solid var(--ochre); }
+    .b-terra { background: var(--terra-bg); color: var(--terra-dk); border: 1px solid var(--terra); }
+    .b-sage { background: var(--sage-bg); color: var(--sage-dk); border: 1px solid var(--sage); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .step-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .step-card.accent-ochre { border-top-color: var(--ochre); }
+    .step-card.accent-sage { border-top-color: var(--sage); }
+    .step-card.accent-terra { border-top-color: var(--terra); }
+    .step-head {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .step-body {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .checklist {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .check-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue-dk);
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+    }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-item input { margin-top: 4px; accent-color: var(--sage); cursor: pointer; }
+    .chk-item.done span { text-decoration: line-through; color: var(--caption); }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      font-size: 12px;
+      color: var(--caption);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 18px 16px; }
+      table { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="kicker">BIM / CAD Quality Control · Standard Team Guide</div>
+        <h1>인허가 기준 최종 제출 CAD 도면 6단계 비교 검토</h1>
+        <p class="sub">기준도면(인허가) vs 작성도면(제출본) 자동 비교 · 클라우드 마크업 · 자동 2차 검토 표준 프로세스</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./CAD-QC-Suite-Portable_2026-12-28.zip" download>📦 실행 패키지 다운로드 (ZIP)</a>
+        <a class="btn" href="./SKILL.md" download>🤖 Antigravity SKILL.md</a>
+      </div>
+    </header>
+
+    <h2><span class="num">01</span>4대 검토 영역 및 6대 세부 비교 규칙</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">검토 영역</th>
+          <th style="width:38%;">세부 점검 항목</th>
+          <th style="width:44%;">주요 검출 오류 예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 도면 레이아웃</strong></td>
+          <td>도곽(Titleblock)·축척(SCALE), 배치(Layout) 탭, Xref 경로</td>
+          <td>축척 불일치, 배치 탭 누락, Xref <strong>절대경로</strong> 사용</td>
+        </tr>
+        <tr>
+          <td><strong>2. 주요 상세도</strong></td>
+          <td>필수 상세도 작성 유무, 배관/주기 변경, 평면 콜아웃 정합성</td>
+          <td>상세도 누락(<code>Missing</code>), 내부 임의 변경(<code>Modified</code>), 콜아웃 불일치</td>
+        </tr>
+        <tr>
+          <td><strong>3. 배관 표기방법</strong></td>
+          <td>소방 배관·주석 레이어/색상, 주배관 관경·계통, BOP 고도</td>
+          <td><code>ByLayer</code> 위반, <code>ByBlock(0)</code> 혼용, <code>4"-SP</code>·BOP 누락</td>
+        </tr>
+        <tr>
+          <td><strong>4. 글자 속성</strong></td>
+          <td>Font/Style, 높이(H), 각도, 장평(W), <strong>MTEXT 오버라이드</strong></td>
+          <td>역방향 각도(<code>180°/270°</code>), <code>DN/RN 45°</code> 위반, <code>\H \W \f \C</code> 덮어쓰기</td>
+        </tr>
+        <tr>
+          <td><strong>5. 치수</strong></td>
+          <td>지정 DimStyle, 치수 레이어, <strong>가짜 치수(Fake Dim)</strong></td>
+          <td><code>01_TXT</code>/<code>0</code> 레이어 혼입, 실측값(<code>&lt;&gt;</code>) 수동 덮어쓰기</td>
+        </tr>
+        <tr>
+          <td><strong>6. 인치/mm 표기</strong></td>
+          <td>인허가 기준 단위계 일관성 및 인치 기호 표기법</td>
+          <td>인치 기호(<code>"</code>) 대신 <code>''</code> 오타, 인치 도면 내 <code>mm</code>/<code>A</code> 혼용</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="num">02</span>표준 6단계 워크플로우</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-head">1단계 · 검토 규칙 설정</div>
+        <p class="step-body">프로젝트명·매니저·작성자명 입력 및 6대 비교 규칙(ON/OFF) 확정</p>
+      </div>
+      <div class="step-card">
+        <div class="step-head">2단계 · 도면 지정</div>
+        <p class="step-body">기준도면(인허가)과 작성도면(제출본) 지정 (<code>.dwg</code> 자동 변환 및 <code>.dxf</code> 지원)</p>
+      </div>
+      <div class="step-card">
+        <div class="step-head">3단계 · 1차 자동 비교 &amp; PDF</div>
+        <p class="step-body">차이점 자동 추출, 번호 매긴 Vector 클라우드 마크 생성 및 1차 보고서 PDF 작성</p>
+      </div>
+      <div class="step-card accent-ochre">
+        <div class="step-head">4단계 · 클라우드 리뷰 판정</div>
+        <p class="step-body">상단 클라우드 도면 ↔ 하단 요약 양방향 연동 + 우측 <strong>[승인/수정/홀드]</strong> 체크</p>
+      </div>
+      <div class="step-card accent-sage">
+        <div class="step-head">5단계 · 자동 2차 검토 전환</div>
+        <p class="step-body">전 항목 체크 완료 즉시 수정요청서 PDF 발행 → 2차 수정본 재비교 또는 즉시 확정</p>
+      </div>
+      <div class="step-card accent-terra">
+        <div class="step-head">6단계 · 최종 결과 출력</div>
+        <p class="step-body"><code>FINAL PASS</code> / <code>CONDITIONAL</code> / <code>REJECT</code> 판정 + 1→2차 전체 이력표 PDF</p>
+      </div>
+    </div>
+
+    <h2><span class="num">03</span>최종 판정 기준 &amp; 4대 실행 환경</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">최종 판정</th>
+          <th style="width:45%;">판정 조건</th>
+          <th style="width:35%;">후속 조치</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-sage">FINAL PASS</span></td>
+          <td>미해결 수정 0건 · 신규 오류 0건 · 홀드 0건</td>
+          <td>최종 제출 승인</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-ochre">CONDITIONAL</span></td>
+          <td>미해결 수정 0건 · 신규 오류 0건 · <strong>홀드 잔여</strong></td>
+          <td>조건부 승인 (홀드 항목 별도 협의)</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-terra">REJECT</span></td>
+          <td>미해결 수정 또는 <strong>신규 오류 존재</strong></td>
+          <td>반려 및 재수정 요청</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">실행 환경</th>
+          <th style="width:76%;">실행 방법 (ZIP 압축 해제 후 <code>install_external.bat</code> 1회 실행)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-blue">Antigravity 내장</span></td>
+          <td>사이드 패널/사이드바에서 <strong>CAD 도면 비교 검토</strong> 바로 실행 (웹서버 불필요)</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-sage">외부 PC 독립 웹</span></td>
+          <td><code>start_external_web.bat</code> 더블클릭 → 브라우저에서 동일한 6단계 UI 실행</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-ochre">AutoCAD (LISP)</span></td>
+          <td><code>adapters/autocad/CAD_QC_REVIEW.lsp</code> 로드 후 <code>QCREVIEW</code> / <code>QCMARKUP</code> / <code>QCCLEAR</code></td>
+        </tr>
+        <tr>
+          <td><span class="badge b-terra">Revit 연동</span></td>
+          <td><code>adapters/revit/revit_qc_adapter.py</code>로 뷰/시트 위 실제 <code>RevisionCloud</code> 일괄 생성</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="num">04</span>도면 제출 전 작업자 자가점검 체크리스트</h2>
+    <div class="checklist" id="checklist">
+      <div class="check-bar">
+        <span>제출 전 6항목 점검 (클릭하여 체크)</span>
+        <span id="chk-progress">0 / 6 완료</span>
+      </div>
+      <label class="chk-item"><input type="checkbox" /><span><strong>레이아웃</strong>: 도곽·축척이 인허가 기준과 일치하며 모든 Xref가 <strong>상대경로(Relative)</strong>로 부착되어 있는가?</span></label>
+      <label class="chk-item"><input type="checkbox" /><span><strong>상세도</strong>: 인허가 필수 상세도가 누락되지 않았고 평면 콜아웃 번호와 일치하는가?</span></label>
+      <label class="chk-item"><input type="checkbox" /><span><strong>배관 표기</strong>: 배관·주석 색상이 <code>ByLayer</code>로 통일되고 주배관 관경·계통·BOP가 빠짐없는가?</span></label>
+      <label class="chk-item"><input type="checkbox" /><span><strong>글자 속성</strong>: 지정 Font/높이/각도를 지키고 MTEXT 내부 임의 오버라이드(<code>\H \W \f \C</code>)가 없는가?</span></label>
+      <label class="chk-item"><input type="checkbox" /><span><strong>치수</strong>: 지정 레이어·DimStyle을 준수하며 숫자를 수동 덮어쓴 <strong>가짜 치수</strong>가 없는가?</span></label>
+      <label class="chk-item"><input type="checkbox" /><span><strong>단위 표기</strong>: 인치 기호(<code>"</code>) 오타(<code>''</code>)나 <code>mm</code>/<code>A</code> 단위 혼용이 없는가?</span></label>
+    </div>
+
+    <footer class="footer">
+      <span>CAD QC Suite · Team Standard Reference</span>
+      <span>업데이트: 2026-12-28 · 외부 의존성 제로 (Python 3.10+)</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const items = document.querySelectorAll('#checklist .chk-item');
+      const prog = document.getElementById('chk-progress');
+      function sync() {
+        let done = 0;
+        items.forEach((lbl) => {
+          const cb = lbl.querySelector('input');
+          lbl.classList.toggle('done', cb.checked);
+          if (cb.checked) done++;
+        });
+        prog.textContent = done + ' / ' + items.length + ' 완료' + (done === items.length ? ' ✓ 제출 준비 OK!' : '');
+      }
+      items.forEach((lbl) => lbl.querySelector('input').addEventListener('change', sync));
+      sync();
+    })();
+  </script>
+</body>
+</html>
